@@ -1,120 +1,82 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
+const choices = {
+    ROCK: "rock",
+    PAPER: "paper",
+    SCISSORS: "scissors",
+}
+
+function sleep(ms: number) {
+    return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+function generateRandomChoice() {
+    const choicesArray = Object.values(choices)
+    const numChoices = choicesArray.length
+    const randomChoice = Math.floor(Math.random() * (numChoices))
+    return choicesArray[randomChoice]
+}
+
+// returns the winning choice
+function evaluateWinner(c1: string, c2: string) {
+    if (c1 === "rock") {
+        if (c2 === "scissors") return c1
+        if (c2 === "paper") return c2
+    }
+    if (c1 === "paper") {
+        if (c2 === "rock") return c1
+        if (c2 === "scissors") return c2
+    }
+    if (c1 === "scissors") {
+        if (c2 === "paper") return c1
+        if (c2 === "rock") return c2
+    }
+    return null
+}
+
+
+
 function App() {
-  const [count, setCount] = useState(0)
+  function startGame() {
+    let userChoice = null
+    let promptText = "Enter your choice:"
+
+    do {
+        userChoice = prompt(promptText)
+        if (!userChoice || !choices[userChoice.toUpperCase()]) {
+            promptText = "Invalid choice, try again:"
+            userChoice = null
+        }
+    } while (!userChoice)
+    userChoice = userChoice.toLowerCase()
+
+    async function play() {
+        const computerChoice = generateRandomChoice()
+        const result = evaluateWinner(userChoice, computerChoice)
+
+        console.log(`You picked: ${userChoice}! Playing in:`)
+        await sleep(1000)
+        for (let i = 3; i >= 1; i--) {
+            console.log(`${i}...`)
+            await sleep(1000)
+        }
+
+        console.log(`Your choice: ${userChoice} | The computer's choice: ${computerChoice}`)
+        if (result === null) {
+            console.log("You tied!")
+        } else if (result === userChoice) {
+            console.log("You won!")
+        } else {
+            console.log("You lost!")
+        }
+    }
+
+    play()
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <button onClick={startGame}>play</button>
     </>
   )
 }
