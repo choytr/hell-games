@@ -1,3 +1,7 @@
+Toy rock-paper-scissors project.
+
+### Default README from Vite template
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
