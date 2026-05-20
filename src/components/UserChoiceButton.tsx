@@ -10,7 +10,7 @@ const UserChoiceButton = ({
   disabled?: boolean,
 }) => {
   return (
-    <button disabled={disabled} onClick={() => onClick?.(choice)}>{choice}</button>
+    <button className="hover:cursor-pointer" disabled={disabled} onClick={() => onClick?.(choice)}>{choice}</button>
   )
 }
 

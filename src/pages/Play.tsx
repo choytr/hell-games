@@ -89,7 +89,7 @@ const Play = () => {
     <>
       {!gamePlaying && (
         <>
-          <button onClick={onClickPlay}>Play</button>
+          <button className="hover:cursor-pointer" onClick={onClickPlay}>Play</button>
         </>
       )}
       {gamePlaying && (

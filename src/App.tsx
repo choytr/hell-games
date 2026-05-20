@@ -4,7 +4,9 @@ function App() {
 
   return (
     <>
-      <Link to={"/play"}>Play the game!</Link>
+      <main className="p-2 flex-1 bg-background self-center">
+        <Link to={"/play"}>Play the game!</Link>
+      </main>
     </>
   )
 }
