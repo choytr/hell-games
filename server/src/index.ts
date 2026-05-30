@@ -1,19 +1,18 @@
-import dotenv from "dotenv";
+import dotenv from "dotenv"
 dotenv.config({
   quiet: true
 });
 
-import express from "express";
+import express from "express"
+import { playRouter } from "./routes/play.routes";
 
+const app = express()
+const port = process.env.PORT
 
+app.use(express.json())
 
-const app = express();
-const port = process.env.PORT;
-
-app.get('/', (req, res) => {
-  res.send('Rock-paper-scissors API.');
-});
+app.use('/play', playRouter)
 
 app.listen(port, () => {
-  console.log(`RPS app listening on port ${port}`);
-});
+  console.log(`RPS app listening on port ${port}`)
+})
