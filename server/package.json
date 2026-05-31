@@ -2,7 +2,7 @@
   "name": "rps-express-api",
   "version": "1.0.0",
   "description": "Express API for rock-paper-scissors",
-  "main": "index.ts",
+  "main": "src/index.ts",
   "scripts": {
     "dev": "tsx --watch --watch-preserve-output src/index.ts",
     "build": "tsc && tsc-alias",
