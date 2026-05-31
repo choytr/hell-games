@@ -1,4 +1,4 @@
-Toy rock-paper-scissors project.
+Frontend for rock-paper-scissors application.
 
 ### Default README from Vite template
 
