@@ -1,5 +1,5 @@
 {
-  "name": "rps-express-api",
+  "name": "rock-paper-scissors-server",
   "version": "1.0.0",
   "description": "Express API for rock-paper-scissors",
   "main": "src/index.ts",
