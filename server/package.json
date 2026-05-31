@@ -1,5 +1,5 @@
 {
-  "name": "rock-paper-scissors-server",
+  "name": "@rock-paper-scissors/server",
   "version": "1.0.0",
   "description": "Express API for rock-paper-scissors",
   "main": "dist/index.js",
@@ -12,13 +12,13 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@rock-paper-scissors/shared": "*",
     "cors": "^2.8.6",
     "dotenv": "^16.5.0",
     "express": "^5.2.1"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
-    "@types/dotenv": "^6.1.1",
     "@types/express": "^5.0.6",
     "@types/node": "^25.9.1",
     "tsc-alias": "^1.8.17",
