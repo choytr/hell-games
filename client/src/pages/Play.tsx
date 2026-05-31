@@ -1,47 +1,8 @@
 import UserChoiceButton from '@/components/UserChoiceButton'
 import { useState } from 'react'
 
-const choices: {
-  [choice: string]: {
-    beats: string,
-    loses: string
-  }
-} = {
-  "rock": {
-    beats: "scissors",
-    loses: "paper"
-  },
-  "paper": {
-    beats: "rock",
-    loses: "scissors"
-  },
-  "scissors": {
-    beats: "paper",
-    loses: "rock"
-  }
-}
-
 function sleep(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms))
-}
-
-function generateRandomChoice() {
-  const choicesArray = Object.keys(choices)
-  const numChoices = choicesArray.length
-  const randomChoice = Math.floor(Math.random() * (numChoices))
-  return choicesArray[randomChoice]
-}
-
-// returns the winning choice
-function evaluateWinner(c1: string, c2: string) {
-  if (!choices[c1] || !choices[c2]) return null
-  if (choices[c1].beats === c2) {
-    return c1
-  }
-  if (choices[c1].loses === c2) {
-    return c2
-  }
-  return null
 }
 
 const Play = () => {
@@ -63,18 +24,28 @@ const Play = () => {
     setUserChoice(choice)
     setComputerChoice(null)
 
-    const cc = generateRandomChoice()
-    const result = evaluateWinner(choice, cc)
+    const data = await fetch(`${import.meta.env.VITE_BACKEND_URL}/play/computer`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ choice })
+    }).then(res => res.json())
 
     for (let i = 3; i >= 1; i--) {
       setGameResultText(`${i}...`)
       await sleep(1000)
     }
 
-    setComputerChoice(cc)
-    if (result === null) {
+    const {
+      computerChoice,
+      winner
+    } = data
+
+    setComputerChoice(computerChoice)
+    if (winner === null) {
       setGameResultText("You tied!")
-    } else if (result === choice) {
+    } else if (winner === choice) {
       setUserScore(score => score + 1)
       setGameResultText("You won!")
     } else {

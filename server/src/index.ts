@@ -4,10 +4,23 @@ dotenv.config({
 });
 
 import express from "express"
+import cors from "cors"
 import { playRouter } from "./routes/play.routes";
 
 const app = express()
 const port = process.env.PORT
+
+const allowedOrigins =
+  process.env.FRONTEND_URL ?
+    [
+      process.env.FRONTEND_URL,
+    ] : [
+      "https://localhost:5713",
+    ]
+
+app.use(cors({
+  origin: allowedOrigins,
+}))
 
 app.use(express.json())
 
