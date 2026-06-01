@@ -9,7 +9,7 @@ const router = createBrowserRouter([
   {
     "path": "/",
     "element": <App />,
-    errorElement: <div>aaaa</div>
+    errorElement: <p>Page not found.</p>
   },
   {
     "path": "/play",
