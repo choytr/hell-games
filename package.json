@@ -1,7 +1,7 @@
 {
-  "name": "rock-paper-scissors",
+  "name": "hell-games",
   "version": "1.0.0",
-  "description": "Monorepo containing a frontend client and backend server for a rock-paper-scissors game",
+  "description": "Monorepo containing a frontend client and backend server for a Hell Games",
   "private": true,
   "workspaces": [
     "client",

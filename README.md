@@ -1,4 +1,6 @@
-Monorepo for rock-paper-scissors frontend, backend, and a shared package for types and utilities.
+Hell Games is a collection of time wasters for those stuck in game decision purgatory.
+
+This is a monorepo containing a frontend, a backend, and a shared package for types and utilities.
 
 To run:
 

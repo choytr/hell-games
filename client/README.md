@@ -1,4 +1,4 @@
-Frontend for rock-paper-scissors application.
+Frontend for Hell Games.
 
 ### Default README from Vite template
 

@@ -1,4 +1,4 @@
-Backend for rock-paper-scissors application.
+Express backend for Hell Games.
 
 To run:
 
