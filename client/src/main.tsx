@@ -1,21 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { RouterProvider } from 'react-router'
+import { router } from '@/router'
 import '@/index.css'
-import App from '@/App.tsx'
-import Play from '@/pages/Play'
-
-const router = createBrowserRouter([
-  {
-    "path": "/",
-    "element": <App />,
-    errorElement: <p>Page not found.</p>
-  },
-  {
-    "path": "/play",
-    "element": <Play />,
-  },
-])
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

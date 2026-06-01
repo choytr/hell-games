@@ -58,6 +58,7 @@ const Play = () => {
 
   return (
     <>
+      <h1>Rock Paper Scissors</h1>
       {!gamePlaying && (
         <>
           <button className="hover:cursor-pointer" onClick={onClickPlay}>Play</button>
@@ -66,9 +67,9 @@ const Play = () => {
       {gamePlaying && (
         <>
           <div className="my-2">
-            Your score: {userScore} <br/>
+            Your score: {userScore} <br />
             Computer score: {computerScore}
-            </div>
+          </div>
           <div className="mb-2">Choose:</div>
           <div className="flex flex-col mb-2">
             <UserChoiceButton choice="rock" onClick={onClickChoiceButton} disabled={disableButtons} />

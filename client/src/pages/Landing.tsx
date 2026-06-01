@@ -4,7 +4,7 @@ const games = [
   {
     id: 'rps',
     title: 'Rock Paper Scissors',
-    path: '/play',
+    path: '/play/rock-paper-scissors',
     description: 'The ultimate guessing game.'
   },
   // {
