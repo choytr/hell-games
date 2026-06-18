@@ -4,7 +4,7 @@
   --color-background: #1d1d1d;
   --color-surface: #F5F5F5;
   --color-accent: #c22f2f;
-  --color-muted: var(--text-gray-400);
+  --color-muted: var(--color-gray-400);
 }
 
 body {
