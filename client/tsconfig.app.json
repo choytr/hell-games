@@ -8,7 +8,7 @@
     "types": ["vite/client"],
     "paths": {
       "@/*": ["./src/*"],
-      "@hell-games/shared": ["../shared/src/index.ts"]
+      "@hell-games/games": ["../games/src/index.ts"]
     },
 
     /* Bundler mode */

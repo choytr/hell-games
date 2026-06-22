@@ -12,7 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@hell-games/shared": "*",
+    "@hell-games/games": "*",
     "cors": "^2.8.6",
     "dotenv": "^16.5.0",
     "express": "^5.2.1"

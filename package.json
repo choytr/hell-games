@@ -6,7 +6,7 @@
   "workspaces": [
     "client",
     "server",
-    "shared"
+    "games"
   ],
   "scripts": {
     "build": "tsc --build",

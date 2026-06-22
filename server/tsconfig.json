@@ -14,7 +14,7 @@
     "resolveJsonModule": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@hell-games/shared": ["../shared/src/index.ts"]
+      "@hell-games/games": ["../games/src/index.ts"]
     }
   },
   "include": ["src/**/*"],

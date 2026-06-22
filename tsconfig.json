@@ -1,7 +1,7 @@
 {
   "files": [],
   "references": [
-    { "path": "shared" },
+    { "path": "games" },
     { "path": "client" },
     { "path": "server" }
   ]
