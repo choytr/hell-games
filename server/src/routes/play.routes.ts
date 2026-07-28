@@ -1,5 +1,10 @@
 import { Router } from "express"
-import { getRandomRPSChoice, determineRPSOutcome, isRPSChoice } from "@hell-games/games"
+import {
+  getRandomRPSChoice,
+  determineRPSOutcome,
+  isRPSChoice,
+  type RPSComputerResult,
+} from "@hell-games/games"
 
 const playRouter = Router()
 
@@ -12,14 +17,14 @@ playRouter.post('/computer', (req, res) => {
   }
 
   const computerChoice = getRandomRPSChoice()
-  const outcome = determineRPSOutcome(userChoice, computerChoice)
-  const winner = outcome === "draw" ? null : outcome === "player1" ? "user" : "computer"
 
-  res.json({
+  const result: RPSComputerResult = {
     userChoice,
     computerChoice,
-    winner
-  })
+    outcome: determineRPSOutcome(userChoice, computerChoice),
+  }
+
+  res.json(result)
 })
 
 export { playRouter }

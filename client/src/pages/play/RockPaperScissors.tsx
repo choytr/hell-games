@@ -1,6 +1,6 @@
 import UserChoiceButton from "@/components/UserChoiceButton"
 import { useState } from "react"
-import type { RPSChoice } from "@hell-games/games"
+import type { RPSChoice, RPSComputerResult } from "@hell-games/games"
 
 function sleep(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms))
@@ -49,13 +49,13 @@ const Play = () => {
 
     const {
       computerChoice,
-      winner
-    } = await res.json()
+      outcome
+    }: RPSComputerResult = await res.json()
 
     setComputerChoice(computerChoice)
-    if (winner === null) {
+    if (outcome === "draw") {
       setGameResultText("You tied!")
-    } else if (winner === choice) {
+    } else if (outcome === "player1") {
       setUserScore(score => score + 1)
       setGameResultText("You won!")
     } else {
