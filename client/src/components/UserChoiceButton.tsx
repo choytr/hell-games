@@ -1,5 +1,5 @@
 import { cn } from "@/utils/helpers"
-
+import type { RPSChoice } from "@hell-games/games"
 
 const UserChoiceButton = ({
   className,
@@ -8,8 +8,8 @@ const UserChoiceButton = ({
   disabled,
 }: {
   className?: string,
-  choice: string,
-  onClick?: (choice: string) => void,
+  choice: RPSChoice,
+  onClick?: (choice: RPSChoice) => void,
   disabled?: boolean,
 }) => {
   return (

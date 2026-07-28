@@ -1,5 +1,6 @@
 import UserChoiceButton from "@/components/UserChoiceButton"
 import { useState } from "react"
+import type { RPSChoice } from "@hell-games/games"
 
 function sleep(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms))
@@ -7,8 +8,8 @@ function sleep(ms: number) {
 
 const Play = () => {
   const [gamePlaying, setGamePlaying] = useState(false)
-  const [userChoice, setUserChoice] = useState<string | null>(null)
-  const [computerChoice, setComputerChoice] = useState<string | null>(null)
+  const [userChoice, setUserChoice] = useState<RPSChoice | null>(null)
+  const [computerChoice, setComputerChoice] = useState<RPSChoice | null>(null)
   const [disableButtons, setDisableButtons] = useState(false)
   const [gameResultText, setGameResultText] = useState("")
   const [userScore, setUserScore] = useState(0)
@@ -20,7 +21,7 @@ const Play = () => {
     setComputerScore(0)
   }
 
-  const onClickChoiceButton = async (choice: string) => {
+  const onClickChoiceButton = async (choice: RPSChoice) => {
     if (disableButtons) return
 
     setDisableButtons(true)

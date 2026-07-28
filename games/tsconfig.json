@@ -2,12 +2,12 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.shared.tsbuildinfo",
-    "rootDir": ".",
+    "rootDir": "./src",
     "outDir": "./dist",
     "module": "NodeNext",
     "target": "ES2023",
     "lib": ["ES2023"],
     "types": ["node"]
   },
-  "include": ["index.ts", "types/**/*.ts"]
+  "include": ["src/**/*.ts"]
 }

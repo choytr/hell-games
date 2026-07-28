@@ -1,7 +1,8 @@
 {
   "name": "@hell-games/games",
   "version": "1.0.0",
-  "description": "",
+  "description": "Shared game logic and types for Hell Games",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {

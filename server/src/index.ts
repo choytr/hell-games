@@ -5,7 +5,7 @@ dotenv.config({
 
 import express from "express"
 import cors from "cors"
-import { playRouter } from "./routes/play.routes";
+import { playRouter } from "./routes/play.routes.js";
 
 const app = express()
 const port = process.env.PORT
@@ -15,7 +15,7 @@ const allowedOrigins =
     [
       process.env.FRONTEND_URL,
     ] : [
-      "https://localhost:5713",
+      "http://localhost:5173",
     ]
 
 app.use(cors({
