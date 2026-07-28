@@ -12,7 +12,7 @@
     "build": "tsc --build",
     "dev:client": "npm run dev --workspace=client",
     "dev:server": "npm run dev --workspace=server",
-    "test": "tsc -b games && node --import tsx --test \"games/src/**/*.test.ts\""
+    "test": "npm run test --workspace=games"
   },
   "devDependencies": {
     "@types/node": "^26.1.2",
