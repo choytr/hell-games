@@ -5,6 +5,7 @@ import PlayIndex from '@/pages/play/PlayIndex'
 import RockPaperScissors from '@/pages/play/RockPaperScissors'
 import NotFound from '@/errors/NotFound'
 import ErrorPage from '@/errors/ErrorPage'
+import SocketTest from '@/pages/SocketTest'
 
 const router = createBrowserRouter([
   {
@@ -26,6 +27,11 @@ const router = createBrowserRouter([
         Component: RockPaperScissors,
       },
     ],
+  },
+  {
+    path: '/socket-test',
+    Component: SocketTest,
+    ErrorBoundary: ErrorPage,
   },
   {
     path: '*',
